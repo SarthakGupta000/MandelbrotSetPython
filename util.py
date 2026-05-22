@@ -25,3 +25,12 @@ def get_value(coordinates : complex, iterations : int):
         z = get_next_iteration(z, coordinates)
     return 1
 
+# chooses the scale itself
+def fill_grid(grid : list, iterations : int):
+    for i in range(len(grid)):
+        for j in range(len(grid[0])):
+            num = calculate_complex_coordinates((3 / len(grid)), grid, (j, i)) # grid is square
+            grid[i][j] = get_value(num, iterations)
+
+if __name__ == "__main__":
+    print("Please use this file as a module only")
